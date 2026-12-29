@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Şahmeran: Göbeklitepe</title>
+<style>
+:root{--kemik:#eadfc8;--kor:#e8772e;--zehir:#b5c75a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0c1218;color:var(--kemik);font-family:"Bahnschrift","DIN Alternate","Segoe UI",sans-serif;user-select:none}
+#oyun{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;pointer-events:none;text-shadow:0 1px 5px #000b;transition:opacity .2s}
+.menu .hud{opacity:0}
+#sol{left:34px;bottom:28px;width:210px}#can{font-size:58px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+#sol .cubuk{height:5px;background:#0008;margin-top:6px}#canC{height:100%;background:var(--kemik);transform-origin:left;transition:transform .15s}
+#sol.az #can{color:var(--kor)}#sol.az #canC{background:var(--kor)}
+#fisek{right:34px;bottom:30px;display:flex;gap:6px}
+#fisek i{width:13px;height:38px;border-radius:3px 3px 1px 1px;background:#0007;box-shadow:inset 0 0 0 1px #eadfc855}
+#fisek i.d{background:linear-gradient(#b8301f 72%,#d3a548 72%);box-shadow:none}
+#ust{top:26px;left:0;right:0;text-align:center;font-size:18px}#kalan{color:var(--zehir);margin-left:14px}
+#nisan{left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:1.5px solid #eadfc890}
+#nisan:before{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--kemik)}
+#nisan:after{content:"";position:absolute;inset:-7px;opacity:0;background:linear-gradient(45deg,currentColor 0 0) 0 0/2px 2px no-repeat;
+ background:linear-gradient(45deg,transparent 48.5%,currentColor 48.5% 51.5%,transparent 51.5%),linear-gradient(-45deg,transparent 48.5%,currentColor 48.5% 51.5%,transparent 51.5%);-webkit-mask:radial-gradient(circle,transparent 45%,#000 46%);mask:radial-gradient(circle,transparent 45%,#000 46%)}
+#nisan.v:after{color:var(--kemik);animation:v .18s}#nisan.k:after{color:var(--kor);animation:v .38s}
+@keyframes v{0%{opacity:1;transform:scale(1.25)}60%{opacity:1}100%{opacity:0;transform:scale(1)}}
+#duyuru{top:21%;left:0;right:0;text-align:center;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+#duyuru.acik{opacity:1;transform:none}#duyuru b{display:block;font-size:54px;font-weight:600}#duyuru span{font-size:20px;color:var(--kor)}
+#yara{inset:0;opacity:0;background:radial-gradient(ellipse,transparent 45%,#a3170ccc);transition:none}
+#yon{left:50%;top:50%;width:300px;height:300px;margin:-150px;opacity:0}#yon:before{content:"";position:absolute;left:50%;top:0;width:110px;height:26px;margin-left:-55px;border-top:7px solid #e2401f;border-radius:50%}
+#yon.v{animation:y .9s}@keyframes y{0%,40%{opacity:1}100%{opacity:0}}
+#menu{position:fixed;inset:0;display:none;align-items:center;padding:0 7vw;background:linear-gradient(90deg,#0a0f15f2 0,#0a0f15b0 38%,transparent 72%)}
+.menu #menu{display:flex}#kutu{width:min(430px,100%)}
+h1{font-size:clamp(44px,6.4vw,84px);line-height:.98;margin:0 0 14px;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+#alt{font-size:19px;line-height:1.45;margin:0 0 26px;color:#d8ccb4}#alt:empty{display:none}
+#git{font-family:inherit;font-size:21px;font-weight:600;line-height:1;color:#1b0f06;background:var(--kor);border:0;padding:17px 34px;cursor:pointer;border-radius:3px}
+#git:hover{background:#ff9148}#git:focus-visible{outline:3px solid var(--kemik);outline-offset:3px}
+#not{min-height:22px;margin:10px 0 12px;font-size:15px;color:var(--kor)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:0 0 22px;font-size:16px}dt{color:var(--zehir)}dd{margin:0}
+label{display:grid;grid-template-columns:120px 1fr;align-items:center;font-size:16px;margin:9px 0}input{accent-color:var(--kor)}
+#sonuc{display:none;gap:30px;margin:0 0 28px;font-size:15px}#sonuc b{display:block;font-size:34px;font-variant-numeric:tabular-nums}
+.son #sonuc{display:flex}.son dl{display:none}
+</style></head>
+<body class="menu">
+<canvas id="oyun"></canvas>
+<div class="hud" id="yara"></div><div class="hud" id="yon"></div><div class="hud" id="nisan"></div>
+<div class="hud" id="ust"><span id="dalga"></span><span id="kalan"></span></div>
+<div class="hud" id="duyuru"></div>
+<div class="hud" id="sol"><div id="can">100</div><div class="cubuk"><div id="canC"></div></div></div>
+<div class="hud" id="fisek"></div>
+<div id="menu"><div id="kutu">
+<h1 id="baslik">Şahmeran</h1>
+<p id="alt">Göbeklitepe, gece. Yılanlar kraliçelerinin öldüğünü öğrendi. Altı dalga boyunca hayatta kal.</p>
+<div id="sonuc"></div>
+<button id="git">Oyna</button><p id="not" role="status"></p>
+<dl><dt>W A S D</dt><dd>Koş</dd><dt>Fare</dt><dd>Nişan al, sol tuşla ateş et</dd><dt>Boşluk</dt><dd>Zıpla, atılan yılanın üstünden geç</dd><dt>R</dt><dd>Fişek doldur</dd><dt>Esc</dt><dd>Durdur</dd></dl>
+<label>Fare hızı<input id="hassas" type="range" min=".2" max="3" step=".05"></label>
+<label>Ses<input id="sesA" type="range" min="0" max="1" step=".05"></label>
+</div></div>
+<script>/*OYUN*/</script>
+</body></html>

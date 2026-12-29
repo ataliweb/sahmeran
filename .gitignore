@@ -1,0 +1,8 @@
+node_modules
+# derleme çıktısı: npm run derle
+/magara.html
+/sahmeran.html
+# ham indirmeler
+/varliklar/ham
+# Mixamo kökenli, depoda dağıtılmaz: npm run indir
+/varliklar/Soldier.glb
